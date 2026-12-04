@@ -1,5 +1,6 @@
 #include <limits>
 #include <iostream>
+#include <pigpio.h>
 using namespace std;
 
 #include "Car.h"
@@ -95,12 +96,14 @@ void keyboardControl(MecanumCar& car)
 }
 
 int main() {
+    gpioInitialise();
     MecanumCar car;
 
     int choice;
     bool validInput;
 
-    while(true) {
+    bool quit = false;
+    while(!quit) {
         validInput = false;
         do {
             cout << "=== Mecanum Car Menu ===" << endl;
@@ -250,7 +253,11 @@ int main() {
                 car.moveForward(50);
                 break;
             default: //Quit
-                return 0;
+                quit = true;
+                break;
         }
     }
+    gpioTerminate();
+
+    return 0;
 }
