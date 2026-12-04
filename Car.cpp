@@ -3,10 +3,10 @@
 #include "Car.h"
 
 MecanumCar::MecanumCar()
-    : frontLeft("front-left"),
-    frontRight("front-right"),
-    rearLeft("rear-left"),
-    rearRight("rear-right"),
+    : frontLeft("front-left", 0, 2, 9),
+    frontRight("front-right", 4, 5, 23),
+    rearLeft("rear-left", 25, 27, 24),
+    rearRight("rear-right", 21, 22, 1),
     camera(),
     x(0.0), y(0.0), headingDeg(0.0) {
 }
@@ -77,10 +77,10 @@ void MecanumCar::turnRight(double distance) {
 void MecanumCar::rotateLeft(double angleDeg) {
 
     updatePose(0.0, 0.0, angleDeg);
-    frontLeft.setSpeed(50);
-    frontRight.setSpeed(-50);
-    rearLeft.setSpeed(50);
-    rearRight.setSpeed(-50);
+    frontLeft.setSpeed(-50);
+    frontRight.setSpeed(50);
+    rearLeft.setSpeed(-50);
+    rearRight.setSpeed(50);
 
     frontLeft.enable();
     frontRight.enable();
@@ -90,10 +90,10 @@ void MecanumCar::rotateLeft(double angleDeg) {
 
 void MecanumCar::rotateRight(double angleDeg) {
     updatePose(0.0, 0.0, -angleDeg);
-    frontLeft.setSpeed(-50);
-    frontRight.setSpeed(50);
-    rearLeft.setSpeed(-50);
-    rearRight.setSpeed(50);
+    frontLeft.setSpeed(50);
+    frontRight.setSpeed(-50);
+    rearLeft.setSpeed(50);
+    rearRight.setSpeed(-50);
 
     frontLeft.enable();
     frontRight.enable();

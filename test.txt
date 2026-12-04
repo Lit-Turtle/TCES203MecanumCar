@@ -5,7 +5,7 @@ git commit -m""
 git push origin main
 git pull
 
-GPOI 23: Enable
+GPOI 9: EnA
 GPIO 0: In 1
 GPIO 2: In 2
 GPOI 4: In 3
@@ -13,7 +13,7 @@ GPIO 5: In 4
 GPOI 23:  ENB
 
 
-GPIO 24: Enable
+GPIO 24: EnA
 GPIO 25: In 1
 GPIO 27: In 2
 GPIO 21: In 3

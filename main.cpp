@@ -96,7 +96,9 @@ void keyboardControl(MecanumCar& car)
 }
 
 int main() {
-    gpioInitialise();
+    int checkStatus = gpioInitialise();
+    if (checkStatus == -1) 
+        return;
     MecanumCar car;
 
     int choice;

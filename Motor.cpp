@@ -52,7 +52,7 @@ int Motor::getEnablePin() const {
 
 void Motor::enable() {
     enabled = true;
-    setSpeed(speed);
+    gpioPWM(enPin, abs(speed) * 255 / 100);
 }
 
 void Motor::disable() {
