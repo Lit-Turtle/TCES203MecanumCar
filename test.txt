@@ -22,6 +22,6 @@ Command to run Pi Controller:
 g++ -Wall -Wextra -g3 -DPI_CONTROLLER main.cpp Car.cpp Motor.cpp -lpigpio -o output/pi-controller
 sudo ./output/pi-controller
 
-Command to run Simulator:
-g++ -Wall -Wextra -g3 main.cpp Car.cpp Motor.cpp Simulation.cpp -o output/main.exe
+Command to run Main:
+g++ -Wall -Wextra -g3 main.cpp Car.cpp Motor.cpp -o output/main.exe
 ./output/main.exe
