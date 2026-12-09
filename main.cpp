@@ -114,6 +114,10 @@ int main() {
 
     int choice;
     bool validInput;
+    int maxChoice = 11;
+#ifndef PI_CONTROLLER
+    maxChoice = 10;
+#endif
 
     bool quit = false;
     while(!quit) {
@@ -127,14 +131,20 @@ int main() {
             cout << "5) Rotate Left" << endl;
             cout << "6) Rotate Right" << endl;
             cout << "7) Stop" << endl;
+#ifdef PI_CONTROLLER
             cout << "8) Wired Keyboard Control" << endl; //Need to be implemented
             cout << "9) WiFi Control" << endl; //Needs to be implemented
             cout << "10) Autonomous Loop Around Desk" << endl; //Needs to be implemented
             cout << "11) Quit" << endl;
+#else
+            cout << "8) Toggle Camera Streaming" << endl;
+            cout << "9) Capture Camera Frame" << endl;
+            cout << "10) Quit" << endl;
+#endif
             cout << "Choice #: ";
 
             if (cin >> choice) {
-                if (choice < 1 || choice > 11) {
+                if (choice < 1 || choice > maxChoice) {
                     cout << "Invalid choice. Enter an integer from the given options." << endl;
 
                     cin.clear();
@@ -167,7 +177,8 @@ int main() {
 #ifndef PI_CONTROLLER
                 simulator.updatePosition(MovementCommand::MoveForward, static_cast<int>(distanceForward));
 #endif
-                car.captureFrame();
+                if (car.getSnapshot().cameraStreaming)
+                    car.captureFrame();
                 break;
             }
             case 2: { //Move Backward
@@ -271,6 +282,23 @@ int main() {
                 simulator.updatePosition(MovementCommand::Stop, 0);
 #endif
                 break;
+#ifndef PI_CONTROLLER
+            case 8:
+                if (car.getSnapshot().cameraStreaming) {
+                    car.cameraOff();
+                    cout << "Camera streaming stopped." << endl;
+                } else {
+                    car.cameraOn();
+                    cout << "Camera streaming started." << endl;
+                }
+                break;
+            case 9:
+                car.captureFrame();
+                break;
+            case 10:
+                quit = true;
+                break;
+#else
             case 8: //Keyboard control
                 keyboardControl(car);
                 break;
@@ -298,6 +326,7 @@ int main() {
                 simulator.updatePosition(MovementCommand::MoveForward, 50);
 #endif
                 break;
+#endif
             default: //Quit
                 quit = true;
                 break;
