@@ -1,9 +1,14 @@
 #include <limits>
 #include <iostream>
+#ifdef PI_CONTROLLER
 #include <pigpio.h>
+#endif
 using namespace std;
 
 #include "Car.h"
+#ifndef PI_CONTROLLER
+#include "Simulation.h"
+#endif
 
 // Interactive control mode: the user controls the car using simple commands.
 void keyboardControl(MecanumCar& car)
@@ -96,10 +101,15 @@ void keyboardControl(MecanumCar& car)
 }
 
 int main() {
+#ifdef PI_CONTROLLER
     int checkStatus = gpioInitialise();
-    if (checkStatus == -1) 
-        return;
+    if (checkStatus == -1)
+        return 1;
+#endif
     MecanumCar car;
+#ifndef PI_CONTROLLER
+    Simulator simulator(21);
+#endif
 
     int choice;
     bool validInput;
@@ -153,6 +163,9 @@ int main() {
                     }
                 } while (!valid);
                 car.moveForward(distanceForward);
+#ifndef PI_CONTROLLER
+                simulator.updatePosition(MovementCommand::MoveForward, static_cast<int>(distanceForward));
+#endif
                 break;
             }
             case 2: { //Move Backward
@@ -169,6 +182,9 @@ int main() {
                     }
                 } while (!valid);
                 car.moveBackward(distanceBack);
+#ifndef PI_CONTROLLER
+                simulator.updatePosition(MovementCommand::MoveBackward, static_cast<int>(distanceBack));
+#endif
                 break;
             }
             case 3: { //Turn Left
@@ -185,6 +201,9 @@ int main() {
                     }
                 } while (!valid);
                 car.turnLeft(distanceSL);
+ #ifndef PI_CONTROLLER
+                simulator.updatePosition(MovementCommand::TurnLeft, static_cast<int>(distanceSL));
+ #endif
                 break;
             }
             case 4: { //Turn Right
@@ -201,6 +220,9 @@ int main() {
                     }
                 } while (!valid);
                 car.turnRight(distanceSR);
+ #ifndef PI_CONTROLLER
+                simulator.updatePosition(MovementCommand::TurnRight, static_cast<int>(distanceSR));
+ #endif
                 break;
             }
             case 5: { //Rotate Left
@@ -217,6 +239,9 @@ int main() {
                     }
                 } while (!valid);
                 car.rotateLeft(degreeRL);
+#ifndef PI_CONTROLLER
+                simulator.updatePosition(MovementCommand::RotateLeft, static_cast<int>(degreeRL));
+#endif
                 break;
             }
             case 6: { //Rotate Right
@@ -233,10 +258,16 @@ int main() {
                     }
                 } while (!valid);
                 car.rotateRight(degreeRR);
+#ifndef PI_CONTROLLER
+                simulator.updatePosition(MovementCommand::RotateRight, static_cast<int>(degreeRR));
+#endif
                 break;
             }
             case 7: //Stop
                 car.stopAllMotors();
+#ifndef PI_CONTROLLER
+                simulator.updatePosition(MovementCommand::Stop, 0);
+#endif
                 break;
             case 8: //Keyboard control
                 keyboardControl(car);
@@ -253,13 +284,26 @@ int main() {
                 car.moveForward(200);
                 car.rotateLeft(90.0);
                 car.moveForward(50);
+#ifndef PI_CONTROLLER
+                simulator.updatePosition(MovementCommand::MoveForward, 500);
+                simulator.updatePosition(MovementCommand::RotateLeft, 90);
+                simulator.updatePosition(MovementCommand::MoveForward, 200);
+                simulator.updatePosition(MovementCommand::RotateLeft, 90);
+                simulator.updatePosition(MovementCommand::MoveForward, 600);
+                simulator.updatePosition(MovementCommand::RotateLeft, 90);
+                simulator.updatePosition(MovementCommand::MoveForward, 200);
+                simulator.updatePosition(MovementCommand::RotateLeft, 90);
+                simulator.updatePosition(MovementCommand::MoveForward, 50);
+#endif
                 break;
             default: //Quit
                 quit = true;
                 break;
         }
     }
+#ifdef PI_CONTROLLER
     gpioTerminate();
+#endif
 
     return 0;
 }

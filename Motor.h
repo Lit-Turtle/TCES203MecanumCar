@@ -14,6 +14,7 @@ private:
 
 public:
     Motor();
+    Motor(const std::string& motor);
     Motor(const std::string& motor, int In1Pin, int In2Pin, int enablePin);
 
     void setSpeed(int newSpeed);
