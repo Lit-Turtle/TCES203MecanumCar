@@ -1,4 +1,5 @@
- #include <limits>
+// Team members: Kaipo Ojas and Axel Rosales-Acoltzi
+#include <limits>
 #include <iostream>
 #ifdef PI_CONTROLLER
 #include <pigpio.h>
@@ -166,6 +167,7 @@ int main() {
 #ifndef PI_CONTROLLER
                 simulator.updatePosition(MovementCommand::MoveForward, static_cast<int>(distanceForward));
 #endif
+                car.captureFrame();
                 break;
             }
             case 2: { //Move Backward

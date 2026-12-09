@@ -55,13 +55,19 @@ void Simulator::updatePosition(MovementCommand cmd, int distance) {
             break;
 
         case MovementCommand::TurnLeft:
-        case MovementCommand::RotateLeft:
-            turnDirection(-1);
+            x -= distance;
             break;
 
         case MovementCommand::TurnRight:
+            x += distance;
+            break;
+
+        case MovementCommand::RotateLeft:
+            turnDirection(-(distance / 90));
+            break;
+
         case MovementCommand::RotateRight:
-            turnDirection(1);
+            turnDirection(distance / 90);
             break;
 
         case MovementCommand::Stop:
@@ -79,13 +85,9 @@ void Simulator::updatePosition(MovementCommand cmd, int distance) {
 }
 
 void Simulator::turnDirection(int amount) {
-    direction += amount;
-
+    direction = (direction + amount) % 4;
     if (direction < 0)
-        direction = 3;
-
-    if (direction > 3)
-        direction = 0;
+        direction += 4;
 }
 
 void Simulator::printState() const {
