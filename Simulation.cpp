@@ -2,8 +2,8 @@
 #include "Simulation.h"
 
 Simulator::Simulator(int size) {
-    x = 0;
-    y = 0;
+    x = size / 2;
+    y = size / 2;
     direction = 0;
     gridSize = size;
 
