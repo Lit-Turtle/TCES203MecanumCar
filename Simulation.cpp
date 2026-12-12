@@ -4,7 +4,7 @@
 Simulator::Simulator(int size) {
     x = size / 2;
     y = size / 2;
-    direction = 0;
+    direction = 90;
     gridSize = size;
 
     grid = new int*[gridSize];
@@ -32,34 +32,36 @@ void Simulator::updatePosition(MovementCommand cmd, int distance) {
     grid[y][x] = 0;
     const int moveX[] = {0, 1, 1, 1, 0, -1, -1, -1};
     const int moveY[] = {-1, -1, 0, 1, 1, 1, 0, -1};
+    const int compassAngle = (90 - direction + 360) % 360;
+    const int movementDirection = ((compassAngle + 22) / 45) % 8;
 
     switch (cmd) {
         case MovementCommand::MoveForward:
-            x += moveX[direction] * distance;
-            y += moveY[direction] * distance;
+            x += moveX[movementDirection] * distance;
+            y += moveY[movementDirection] * distance;
             break;
 
         case MovementCommand::MoveBackward:
-            x -= moveX[direction] * distance;
-            y -= moveY[direction] * distance;
+            x -= moveX[movementDirection] * distance;
+            y -= moveY[movementDirection] * distance;
             break;
 
         case MovementCommand::TurnLeft:
-            x += moveY[direction] * distance;
-            y -= moveX[direction] * distance;
+            x += moveY[movementDirection] * distance;
+            y -= moveX[movementDirection] * distance;
             break;
 
         case MovementCommand::TurnRight:
-            x -= moveY[direction] * distance;
-            y += moveX[direction] * distance;
+            x -= moveY[movementDirection] * distance;
+            y += moveX[movementDirection] * distance;
             break;
 
         case MovementCommand::RotateLeft:
-            turnDirection(-(distance / 45));
+            turnDirection(distance);
             break;
 
         case MovementCommand::RotateRight:
-            turnDirection(distance / 45);
+            turnDirection(-distance);
             break;
 
         case MovementCommand::Stop:
@@ -77,9 +79,9 @@ void Simulator::updatePosition(MovementCommand cmd, int distance) {
 }
 
 void Simulator::turnDirection(int amount) {
-    direction = (direction + amount) % 8;
+    direction = (direction + amount) % 360;
     if (direction < 0)
-        direction += 8;
+        direction += 360;
 }
 
 void Simulator::printState() const {
@@ -95,7 +97,9 @@ void Simulator::printState() const {
         "North", "North-East", "East", "South-East",
         "South", "South-West", "West", "North-West"
     };
-    std::cout << directions[direction];
+    const int compassAngle = (90 - direction + 360) % 360;
+    const int compassDirection = ((compassAngle + 22) / 45) % 8;
+    std::cout << directions[compassDirection] << " (" << direction << " deg)";
 
     std::cout << std::endl;
 
