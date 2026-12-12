@@ -30,44 +30,36 @@ Simulator::~Simulator() {
 
 void Simulator::updatePosition(MovementCommand cmd, int distance) {
     grid[y][x] = 0;
+    const int moveX[] = {0, 1, 1, 1, 0, -1, -1, -1};
+    const int moveY[] = {-1, -1, 0, 1, 1, 1, 0, -1};
 
     switch (cmd) {
         case MovementCommand::MoveForward:
-            if (direction == 0)
-                y -= distance;
-            else if (direction == 1)
-                x += distance;
-            else if (direction == 2)
-                y += distance;
-            else if (direction == 3)
-                x -= distance;
+            x += moveX[direction] * distance;
+            y += moveY[direction] * distance;
             break;
 
         case MovementCommand::MoveBackward:
-            if (direction == 0)
-                y += distance;
-            else if (direction == 1)
-                x -= distance;
-            else if (direction == 2)
-                y -= distance;
-            else if (direction == 3)
-                x += distance;
+            x -= moveX[direction] * distance;
+            y -= moveY[direction] * distance;
             break;
 
         case MovementCommand::TurnLeft:
-            x -= distance;
+            x += moveY[direction] * distance;
+            y -= moveX[direction] * distance;
             break;
 
         case MovementCommand::TurnRight:
-            x += distance;
+            x -= moveY[direction] * distance;
+            y += moveX[direction] * distance;
             break;
 
         case MovementCommand::RotateLeft:
-            turnDirection(-(distance / 90));
+            turnDirection(-(distance / 45));
             break;
 
         case MovementCommand::RotateRight:
-            turnDirection(distance / 90);
+            turnDirection(distance / 45);
             break;
 
         case MovementCommand::Stop:
@@ -85,9 +77,9 @@ void Simulator::updatePosition(MovementCommand cmd, int distance) {
 }
 
 void Simulator::turnDirection(int amount) {
-    direction = (direction + amount) % 4;
+    direction = (direction + amount) % 8;
     if (direction < 0)
-        direction += 4;
+        direction += 8;
 }
 
 void Simulator::printState() const {
@@ -99,14 +91,11 @@ void Simulator::printState() const {
 
     std::cout << "Car Direction: ";
 
-    if (direction == 0)
-        std::cout << "North";
-    else if (direction == 1)
-        std::cout << "East";
-    else if (direction == 2)
-        std::cout << "South";
-    else
-        std::cout << "West";
+    const char* directions[] = {
+        "North", "North-East", "East", "South-East",
+        "South", "South-West", "West", "North-West"
+    };
+    std::cout << directions[direction];
 
     std::cout << std::endl;
 

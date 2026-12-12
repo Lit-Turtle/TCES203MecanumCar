@@ -126,8 +126,8 @@ int main() {
             cout << "=== Mecanum Car Menu ===" << endl;
             cout << "1) Move Forward" << endl;
             cout << "2) Move Backward" << endl;
-            cout << "3) Turn Left" << endl;
-            cout << "4) Turn Right" << endl;
+            cout << "3) Strafe Left" << endl;
+            cout << "4) Strafe Right" << endl;
             cout << "5) Rotate Left" << endl;
             cout << "6) Rotate Right" << endl;
             cout << "7) Stop" << endl;
@@ -204,7 +204,7 @@ int main() {
                 double distanceSL;
                 bool valid = false;
                 do {
-                    cout << "Distance to turn left: ";
+                    cout << "Distance to strafe left: ";
                     if (cin >> distanceSL) {
                         valid = true;
                     } else {
@@ -223,7 +223,7 @@ int main() {
                 double distanceSR;
                 bool valid = false;
                 do {
-                    cout << "Distance to turn right: ";
+                    cout << "Distance to strafe right: ";
                     if (cin >> distanceSR) {
                         valid = true;
                     } else {
