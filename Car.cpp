@@ -1,3 +1,4 @@
+// Team: Kaipo Ojas and Axel Rosales-Acoltzi
 #include <iostream>
 #include <cmath>
 #include "Car.h"

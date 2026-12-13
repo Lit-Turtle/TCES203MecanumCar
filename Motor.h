@@ -1,3 +1,4 @@
+// Team: Kaipo Ojas and Axel Rosales-Acoltzi
 #ifndef MOTOR_H
 #define MOTOR_H
 

@@ -1,3 +1,4 @@
+// Team: Kaipo Ojas and Axel Rosales-Acoltzi
 #ifndef CAMERA_H
 #define CAMERA_H
 

@@ -1,3 +1,4 @@
+// Team: Kaipo Ojas and Axel Rosales-Acoltzi
 #include "Motor.h"
 #include <cstdlib>
 

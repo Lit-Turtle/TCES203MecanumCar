@@ -1,3 +1,4 @@
+// Team: Kaipo Ojas and Axel Rosales-Acoltzi
 #ifndef SIMULATION_H
 #define SIMULATION_H
 #include "Car.h"
