@@ -1,4 +1,4 @@
-// Team members: Kaipo Ojas and Axel Rosales-Acoltzi
+// Team: Kaipo Ojas and Axel Rosales-Acoltzi
 #include <limits>
 #include <iostream>
 #ifdef PI_CONTROLLER

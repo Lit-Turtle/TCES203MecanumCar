@@ -24,7 +24,7 @@ if ($LASTEXITCODE -eq 0) { .\output\main.exe }
 
 - `Motor.h/.cpp`, `Car.h/.cpp`, and `Camera.h` class model for the motors, car movement commands, and camera.
 - `Simulation.h/.cpp` class model that tracks and print the car's position, direction on grid.
-- `main.cpp` contains the menu. Enter a menu option and then a distance or angle. Left/right are strafes. Rotations change the heading direction.
+- `main.cpp` contains the menu. Enter a menu option and then a distance or angle. Left/right are strafes. Rotations change the heading direction. Car starts heading north(90 deg) at location (0, 0)
 
 ## Test scenarios
 
